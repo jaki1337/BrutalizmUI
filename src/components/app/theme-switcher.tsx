@@ -40,7 +40,9 @@ export function ThemeSwitcher() {
       >
         <Sun className="hidden dark:inline stroke-foreground" />
         <Moon className="inline dark:hidden stroke-foreground" />
-        <span className="sr-only">Toggle theme</span>
+        <span className="sr-only">
+          Switch to {theme === "light" ? "dark" : "light"} theme
+        </span>
       </Button>
     </>
   )
