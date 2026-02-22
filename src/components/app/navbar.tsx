@@ -11,6 +11,7 @@ function Navbar() {
       <div className="mx-auto flex w-[1300px] text-foreground max-w-full items-center justify-between">
         <div className="flex items-center xl:gap-10 gap-10">
           <Link
+            aria-label="BrutalizmUI Home"
             className="text-[22px] size-8 rounded-base flex bg-main text-main-foreground border-2 border-black items-center justify-center font-heading"
             href={"/"}
           >
@@ -41,6 +42,7 @@ function Navbar() {
 
           <div className="flex items-center justify-end gap-4">
             <a
+              aria-label="GitHub repository"
               target="_blank"
               rel="noopener noreferrer"
               href={REPO_URL}
@@ -60,6 +62,7 @@ function Navbar() {
               </svg>
             </a>
             <a
+              aria-label="Follow on X (formerly Twitter)"
               target="_blank"
               rel="noopener noreferrer"
               href="https://twitter.com/samuelbreznjak"
