@@ -91,4 +91,15 @@ const MAIN_SIDEBAR = [
   },
 ]
 
-export { MAIN_SIDEBAR, COMPONENTS_LINKS, GETTING_STARTED_LINKS }
+const DOCS_LINKS = [
+  {
+    heading: "Getting started",
+    links: GETTING_STARTED_LINKS,
+  },
+  {
+    heading: "Components",
+    links: COMPONENTS_LINKS,
+  },
+]
+
+export { MAIN_SIDEBAR, COMPONENTS_LINKS, GETTING_STARTED_LINKS, DOCS_LINKS }

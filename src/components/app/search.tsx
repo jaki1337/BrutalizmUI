@@ -5,7 +5,7 @@ import { Search as SearchIcon } from "lucide-react"
 import React, { useCallback, useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 
-import { COMPONENTS_LINKS, GETTING_STARTED_LINKS } from "@/data/sidebar-links"
+import { DOCS_LINKS } from "@/data/sidebar-links"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,17 +19,6 @@ import {
 } from "@/components/ui/command"
 
 export default function Search() {
-  const DOCS_LINKS = [
-    {
-      heading: "Getting started",
-      links: [...GETTING_STARTED_LINKS],
-    },
-    {
-      heading: "Components",
-      links: [...COMPONENTS_LINKS],
-    },
-  ]
-
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
@@ -45,10 +34,13 @@ export default function Search() {
     return () => document.removeEventListener("keydown", down)
   }, [])
 
-  const runCommand = useCallback((command: () => unknown) => {
-    setOpen(false)
-    command()
-  }, [])
+  const onSelect = useCallback(
+    (href: string) => {
+      setOpen(false)
+      router.push(href)
+    },
+    [router],
+  )
 
   return (
     <>
@@ -81,9 +73,7 @@ export default function Search() {
                     return (
                       <CommandItem
                         value={text}
-                        onSelect={() => {
-                          runCommand(() => router.push(href))
-                        }}
+                        onSelect={() => onSelect(href)}
                         key={href}
                       >
                         {text}
@@ -91,7 +81,7 @@ export default function Search() {
                     )
                   })}
                 </CommandGroup>
-                {i < 2 && <CommandSeparator />}
+                {i < DOCS_LINKS.length - 1 && <CommandSeparator />}
               </React.Fragment>
             )
           })}
