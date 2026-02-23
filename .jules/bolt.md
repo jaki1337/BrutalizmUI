@@ -1,0 +1,3 @@
+## 2025-05-14 - Optimizing Large Lists with Context and Memo
+**Learning:** In React components that render large lists (like StarsGrid with 40+ complex SVGs), state changes in the parent component can cause expensive re-renders of the entire list. Using React.memo on list items combined with React Context for shared state (like command prefixes) allows for granular updates, ensuring only the components that actually depend on the changing state re-render.
+**Action:** Use React.memo for list items and extract shared state into a Context when list items contain expensive sub-components (like SVGs) that don't depend on that shared state.
