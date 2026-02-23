@@ -15,30 +15,57 @@ import {
 } from "@/components/ui/select"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
+import React from "react"
+
 import CopyBtn from "./copy-btn"
 import ShadcnBtn from "./shadcn-btn"
+import { CommandContext } from "./command-context"
+
+const COMMAND_PREFIX = "shadcn@latest add https://brutalizmui.pages.dev/r/"
+
+const PACKAGE_MANAGERS = {
+  pnpm: "pnpm dlx " + COMMAND_PREFIX,
+  npm: "npx " + COMMAND_PREFIX,
+  yarn: "npx " + COMMAND_PREFIX,
+  bun: "bunx --bun " + COMMAND_PREFIX,
+}
+
+const StarCard = React.memo(
+  ({
+    star,
+    index,
+  }: {
+    star: { componentExample: React.ComponentType; code: string }
+    index: number
+  }) => {
+    return (
+      <div className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow">
+        <div className="xl:size-[200px] md:size-[160px] size-[120px]">
+          <star.componentExample />
+        </div>
+
+        <h4 className="font-heading">Star {index + 1}</h4>
+
+        <div className="flex items-center gap-2">
+          <ShadcnBtn index={index} />
+          <CopyBtn code={star.code} />
+        </div>
+      </div>
+    )
+  },
+)
+
+StarCard.displayName = "StarCard"
 
 export default function StarsGrid() {
-  const [command, setCommand] = useState(
-    "pnpm dlx shadcn@latest add https://brutalizmui.pages.dev/r/",
-  )
+  const [command, setCommand] = useState(PACKAGE_MANAGERS.pnpm)
 
   const handleChange = (pkg: string) => {
-    const command = "shadcn@latest add https://brutalizmui.pages.dev/r/"
-
-    if (pkg === "pnpm") {
-      setCommand("pnpm dlx " + command)
-    } else if (pkg === "npm") {
-      setCommand("npx " + command)
-    } else if (pkg === "yarn") {
-      setCommand("npx " + command)
-    } else {
-      setCommand("bunx --bun " + command)
-    }
+    setCommand(PACKAGE_MANAGERS[pkg as keyof typeof PACKAGE_MANAGERS])
   }
 
   return (
-    <>
+    <CommandContext.Provider value={command}>
       <div className="mb-5 flex justify-end">
         <Select onValueChange={handleChange} defaultValue="pnpm">
           <SelectTrigger className="w-[150px]">
@@ -60,26 +87,10 @@ export default function StarsGrid() {
       <TooltipProvider delayDuration={0}>
         <div className="grid gap-5 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[50px]">
           {STARS.map((star, i) => {
-            return (
-              <div
-                className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow"
-                key={i}
-              >
-                <div className="xl:size-[200px] md:size-[160px] size-[120px]">
-                  <star.componentExample />
-                </div>
-
-                <h4 className="font-heading">Star {i + 1}</h4>
-
-                <div className="flex items-center gap-2">
-                  <ShadcnBtn command={command + `s${i + 1}.json`} />
-                  <CopyBtn code={star.code} />
-                </div>
-              </div>
-            )
+            return <StarCard star={star} index={i} key={i} />
           })}
         </div>
       </TooltipProvider>
-    </>
+    </CommandContext.Provider>
   )
 }
