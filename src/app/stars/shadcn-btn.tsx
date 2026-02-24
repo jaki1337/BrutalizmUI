@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { useState } from "react"
+import { useState, useContext } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -10,9 +10,17 @@ import {
   TooltipContent,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
+import { CommandContext } from "./context"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+export default function ShadcnBtn({ index }: { index: number }) {
   const [copied, setCopied] = useState(false)
+  /*
+    Consuming CommandContext here allows only this button to re-render
+    when the package manager changes, while its memoized parent (StarCard)
+    remains untouched, saving 40 SVG re-renders.
+  */
+  const commandPrefix = useContext(CommandContext)
+  const command = `${commandPrefix}s${index}.json`
 
   const handleCopy = () => {
     if (copied) return
