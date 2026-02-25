@@ -1,0 +1,4 @@
+## 2025-03-24 - CSS Injection Sanitization in Recharts Wrappers
+**Vulnerability:** Use of `dangerouslySetInnerHTML` to inject CSS variables into a `<style>` block without proper sanitization of keys, values, or IDs.
+**Learning:** Common UI component patterns (like those in shadcn/ui) often use dynamic CSS variables for themes. If these are derived from user-controllable configuration, they can be used to break out of CSS declarations (using `;` or `}`) or out of the `<style>` tag itself (using `</style>`).
+**Prevention:** Always wrap attribute selectors in quotes, escape internal quotes in IDs, and sanitize CSS variable names and values by removing characters that could break the syntax or the tag. Use specific string replacements for `</style>` instead of broad character sets to avoid stripping legitimate alphanumeric characters.
