@@ -15,25 +15,52 @@ import {
 } from "@/components/ui/select"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
+import React, { memo } from "react"
 import CopyBtn from "./copy-btn"
 import ShadcnBtn from "./shadcn-btn"
+import { CommandProvider, useCommand } from "./context"
 
-export default function StarsGrid() {
-  const [command, setCommand] = useState(
-    "pnpm dlx shadcn@latest add https://brutalizmui.pages.dev/r/",
+type Star = {
+  componentExample: React.ComponentType
+  code: string
+}
+
+const StarCard = memo(({ star, index }: { star: Star; index: number }) => {
+  return (
+    <div
+      className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow"
+      key={index}
+    >
+      <div className="xl:size-[200px] md:size-[160px] size-[120px]">
+        <star.componentExample />
+      </div>
+
+      <h4 className="font-heading">Star {index + 1}</h4>
+
+      <div className="flex items-center gap-2">
+        <ShadcnBtn id={`s${index + 1}`} />
+        <CopyBtn code={star.code} />
+      </div>
+    </div>
   )
+})
+
+StarCard.displayName = "StarCard"
+
+function GridContent() {
+  const { setCommandPrefix } = useCommand()
 
   const handleChange = (pkg: string) => {
     const command = "shadcn@latest add https://brutalizmui.pages.dev/r/"
 
     if (pkg === "pnpm") {
-      setCommand("pnpm dlx " + command)
+      setCommandPrefix("pnpm dlx " + command)
     } else if (pkg === "npm") {
-      setCommand("npx " + command)
+      setCommandPrefix("npx " + command)
     } else if (pkg === "yarn") {
-      setCommand("npx " + command)
+      setCommandPrefix("npx " + command)
     } else {
-      setCommand("bunx --bun " + command)
+      setCommandPrefix("bunx --bun " + command)
     }
   }
 
@@ -60,26 +87,18 @@ export default function StarsGrid() {
       <TooltipProvider delayDuration={0}>
         <div className="grid gap-5 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[50px]">
           {STARS.map((star, i) => {
-            return (
-              <div
-                className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow"
-                key={i}
-              >
-                <div className="xl:size-[200px] md:size-[160px] size-[120px]">
-                  <star.componentExample />
-                </div>
-
-                <h4 className="font-heading">Star {i + 1}</h4>
-
-                <div className="flex items-center gap-2">
-                  <ShadcnBtn command={command + `s${i + 1}.json`} />
-                  <CopyBtn code={star.code} />
-                </div>
-              </div>
-            )
+            return <StarCard star={star} index={i} key={i} />
           })}
         </div>
       </TooltipProvider>
     </>
+  )
+}
+
+export default function StarsGrid() {
+  return (
+    <CommandProvider initial="pnpm dlx shadcn@latest add https://brutalizmui.pages.dev/r/">
+      <GridContent />
+    </CommandProvider>
   )
 }
