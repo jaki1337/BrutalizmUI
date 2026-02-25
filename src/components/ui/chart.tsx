@@ -80,19 +80,25 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  // Escaping the ID to prevent CSS selector injection.
+  const safeId = id.replace(/"/g, '\\"')
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    // Sanitize keys and values to prevent breaking out of CSS declarations or the style tag.
+    const safeKey = key.replace(/[;}]/g, "").replace(/<\/style>/gi, "")
+    const safeColor = color?.replace(/[;}]/g, "").replace(/<\/style>/gi, "")
+    return safeColor ? `  --color-${safeKey}: ${safeColor};` : null
   })
   .join("\n")}
 }
