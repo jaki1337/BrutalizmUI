@@ -1,7 +1,5 @@
 "use client"
 
-import { useState } from "react"
-
 import STARS from "@/data/stars"
 
 import {
@@ -15,46 +13,37 @@ import {
 } from "@/components/ui/select"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
+import { CommandProvider, useCommand } from "./context"
 import CopyBtn from "./copy-btn"
 import ShadcnBtn from "./shadcn-btn"
 
-export default function StarsGrid() {
-  const [command, setCommand] = useState(
-    "pnpm dlx shadcn@latest add https://brutalizmui.pages.dev/r/",
-  )
-
-  const handleChange = (pkg: string) => {
-    const command = "shadcn@latest add https://brutalizmui.pages.dev/r/"
-
-    if (pkg === "pnpm") {
-      setCommand("pnpm dlx " + command)
-    } else if (pkg === "npm") {
-      setCommand("npx " + command)
-    } else if (pkg === "yarn") {
-      setCommand("npx " + command)
-    } else {
-      setCommand("bunx --bun " + command)
-    }
-  }
+function PackageManagerSelect() {
+  const { setCommandPrefix } = useCommand()
 
   return (
-    <>
-      <div className="mb-5 flex justify-end">
-        <Select onValueChange={handleChange} defaultValue="pnpm">
-          <SelectTrigger className="w-[150px]">
-            <SelectValue placeholder="Pnpm" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>Package manager</SelectLabel>
-              <SelectItem value="pnpm">Pnpm</SelectItem>
-              <SelectItem value="npm">Npm</SelectItem>
-              <SelectItem value="yarn">Yarn</SelectItem>
-              <SelectItem value="bun">Bun</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
-      </div>
+    <div className="mb-5 flex justify-end">
+      <Select onValueChange={setCommandPrefix} defaultValue="pnpm">
+        <SelectTrigger className="w-[150px]">
+          <SelectValue placeholder="Pnpm" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Package manager</SelectLabel>
+            <SelectItem value="pnpm">Pnpm</SelectItem>
+            <SelectItem value="npm">Npm</SelectItem>
+            <SelectItem value="yarn">Yarn</SelectItem>
+            <SelectItem value="bun">Bun</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+export default function StarsGrid() {
+  return (
+    <CommandProvider>
+      <PackageManagerSelect />
 
       {/* One provider for all cards avoids creating 40 duplicate tooltip contexts. */}
       <TooltipProvider delayDuration={0}>
@@ -72,7 +61,7 @@ export default function StarsGrid() {
                 <h4 className="font-heading">Star {i + 1}</h4>
 
                 <div className="flex items-center gap-2">
-                  <ShadcnBtn command={command + `s${i + 1}.json`} />
+                  <ShadcnBtn index={i + 1} />
                   <CopyBtn code={star.code} />
                 </div>
               </div>
@@ -80,6 +69,6 @@ export default function StarsGrid() {
           })}
         </div>
       </TooltipProvider>
-    </>
+    </CommandProvider>
   )
 }
