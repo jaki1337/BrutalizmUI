@@ -80,19 +80,35 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  // Sanitize ID for use in CSS selector and prevent </style> breakout
+  const safeId = id
+    .replace(/\\/g, "\\\\")
+    .replace(/"/g, '\\"')
+    .replace(/<\/style/gi, "")
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+
+    if (!color) {
+      return null
+    }
+
+    // Sanitize key and color to prevent CSS injection and </style> breakout
+    // We allow parentheses for CSS functions like var(), rgb(), etc.
+    const safeKey = key.replace(/[;}{:\\\s]/g, "").replace(/<\/style/gi, "")
+    const safeColor = color.replace(/[;}{\\]/g, "").replace(/<\/style/gi, "")
+
+    return `  --color-${safeKey}: ${safeColor};`
   })
   .join("\n")}
 }
