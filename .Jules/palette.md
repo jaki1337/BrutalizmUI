@@ -1,0 +1,3 @@
+## 2025-05-14 - Implementing Skip to Content
+**Learning:** A "Skip to content" link is a small but powerful accessibility feature that allows keyboard users to bypass repetitive navigation. It requires a clear target, such as a `<main>` tag with a matching ID, ensuring it works consistently across all pages of the application.
+**Action:** When adding a "Skip to content" link, always verify that every page layout includes a semantic `<main>` element with the corresponding `id` to ensure the link has a valid destination. Match the styling of the skip link to the application's design system (e.g., neobrutalism) so it feels integrated when it becomes visible on focus.

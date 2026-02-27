@@ -54,6 +54,7 @@ export default function Search() {
     <>
       <Button
         onClick={() => setOpen(true)}
+        aria-label="Open documentation search"
         className="relative bg-secondary-background dark:text-white shadow-nav dark:shadow-navDark hover:translate-x-[4px]! hover:translate-y-[4px]! hover:shadow-none dark:hover:shadow-none px-3 pr-3 xl:pr-16 shrink-0 xl:w-[unset] w-9 h-9 text-base"
       >
         <span className="flex text-sm items-center gap-1">
