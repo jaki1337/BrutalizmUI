@@ -50,8 +50,12 @@ function ChartContainer({
   const uniqueId = React.useId()
   const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
 
+  // Performance Optimization: Memoize context value to prevent unnecessary
+  // re-renders of all chart consumers when the container re-renders.
+  const contextValue = React.useMemo(() => ({ config }), [config])
+
   return (
-    <ChartContext.Provider value={{ config }}>
+    <ChartContext.Provider value={contextValue}>
       <div
         data-slot="chart"
         data-chart={chartId}
@@ -71,8 +75,11 @@ function ChartContainer({
   )
 }
 
-const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(
+// Performance Optimization: Memoize ChartStyle as it only needs to update
+// when the chart ID or configuration changes.
+const ChartStyle = React.memo(
+  ({ id, config }: { id: string; config: ChartConfig }) => {
+    const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme || config.color,
   )
 
@@ -102,7 +109,8 @@ ${colorConfig
       }}
     />
   )
-}
+})
+ChartStyle.displayName = "ChartStyle"
 
 const ChartTooltip = RechartsPrimitive.Tooltip
 

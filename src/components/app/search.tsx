@@ -7,6 +7,10 @@ import { useRouter } from "next/navigation"
 
 import { COMPONENTS_LINKS, GETTING_STARTED_LINKS } from "@/data/sidebar-links"
 
+/**
+ * Static data for the search component moved outside to prevent
+ * re-creation on every render.
+ */
 import { Button } from "@/components/ui/button"
 import {
   CommandDialog,
@@ -18,18 +22,18 @@ import {
   CommandSeparator,
 } from "@/components/ui/command"
 
-export default function Search() {
-  const DOCS_LINKS = [
-    {
-      heading: "Getting started",
-      links: [...GETTING_STARTED_LINKS],
-    },
-    {
-      heading: "Components",
-      links: [...COMPONENTS_LINKS],
-    },
-  ]
+const DOCS_LINKS = [
+  {
+    heading: "Getting started",
+    links: [...GETTING_STARTED_LINKS],
+  },
+  {
+    heading: "Components",
+    links: [...COMPONENTS_LINKS],
+  },
+]
 
+export default function Search() {
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
