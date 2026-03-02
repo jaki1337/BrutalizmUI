@@ -1,0 +1,3 @@
+## 2025-05-14 - Skip to Content for Neobrutalism
+**Learning:** In a neobrutalist design with fixed navigation bars and high-contrast elements, a "Skip to content" link must not only be accessible but also visually integrated into the style to avoid feeling like a broken element when it appears. Using existing shadow and color tokens (like `bg-main` and `shadow-shadow`) makes it feel like a deliberate part of the UX.
+**Action:** Always implement `SkipToContent` as the first focusable element in `layout.tsx` and ensure primary content areas are wrapped in a semantic `<main id="main-content">` tag.
