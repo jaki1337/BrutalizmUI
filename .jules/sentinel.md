@@ -1,0 +1,4 @@
+## 2025-05-14 - CSS Injection Prevention in ChartStyle
+**Vulnerability:** The `ChartStyle` component used `dangerouslySetInnerHTML` to inject dynamic CSS variables based on a `ChartConfig` object. Without sanitization, properties like `id`, `key`, and `color` could be used to inject malicious CSS or break out of the `<style>` tag to execute XSS.
+**Learning:** React's `dangerouslySetInnerHTML` in a `<style>` tag is a powerful but risky way to handle dynamic styling. Simple string concatenation for CSS selectors and property values bypasses React's built-in XSS protections.
+**Prevention:** Always sanitize dynamic values used in `<style>` tags. A robust `sanitize` function should remove characters that terminate rules (`;`, `}`), attribute selectors (`]`), and the `<style>` tag itself. Wrapping attribute values in double quotes and escaping internal quotes provides an additional layer of protection.
