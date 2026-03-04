@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { memo } from "react"
 
 import STARS from "@/data/stars"
 
@@ -15,69 +15,68 @@ import {
 } from "@/components/ui/select"
 import { TooltipProvider } from "@/components/ui/tooltip"
 
+import { useCommand } from "./command-context"
 import CopyBtn from "./copy-btn"
 import ShadcnBtn from "./shadcn-btn"
 
-export default function StarsGrid() {
-  const [command, setCommand] = useState(
-    "pnpm dlx shadcn@latest add https://brutalizmui.pages.dev/r/",
-  )
-
-  const handleChange = (pkg: string) => {
-    const command = "shadcn@latest add https://brutalizmui.pages.dev/r/"
-
-    if (pkg === "pnpm") {
-      setCommand("pnpm dlx " + command)
-    } else if (pkg === "npm") {
-      setCommand("npx " + command)
-    } else if (pkg === "yarn") {
-      setCommand("npx " + command)
-    } else {
-      setCommand("bunx --bun " + command)
-    }
-  }
+const StarItem = memo(({ index }: { index: number }) => {
+  const star = STARS[index]
 
   return (
-    <>
-      <div className="mb-5 flex justify-end">
-        <Select onValueChange={handleChange} defaultValue="pnpm">
-          <SelectTrigger className="w-[150px]">
-            <SelectValue placeholder="Pnpm" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectGroup>
-              <SelectLabel>Package manager</SelectLabel>
-              <SelectItem value="pnpm">Pnpm</SelectItem>
-              <SelectItem value="npm">Npm</SelectItem>
-              <SelectItem value="yarn">Yarn</SelectItem>
-              <SelectItem value="bun">Bun</SelectItem>
-            </SelectGroup>
-          </SelectContent>
-        </Select>
+    <div className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow">
+      <div className="xl:size-[200px] md:size-[160px] size-[120px]">
+        <star.componentExample />
       </div>
+
+      <h4 className="font-heading">Star {index + 1}</h4>
+
+      <div className="flex items-center gap-2">
+        <ShadcnBtn index={index + 1} />
+        <CopyBtn code={star.code} />
+      </div>
+    </div>
+  )
+})
+
+StarItem.displayName = "StarItem"
+
+function PackageManagerSelect() {
+  const { setPackageManager } = useCommand()
+
+  return (
+    <div className="mb-5 flex justify-end">
+      <Select
+        onValueChange={(value: any) => setPackageManager(value)}
+        defaultValue="pnpm"
+      >
+        <SelectTrigger className="w-[150px]">
+          <SelectValue placeholder="Pnpm" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Package manager</SelectLabel>
+            <SelectItem value="pnpm">Pnpm</SelectItem>
+            <SelectItem value="npm">Npm</SelectItem>
+            <SelectItem value="yarn">Yarn</SelectItem>
+            <SelectItem value="bun">Bun</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </div>
+  )
+}
+
+export default function StarsGrid() {
+  return (
+    <>
+      <PackageManagerSelect />
 
       {/* One provider for all cards avoids creating 40 duplicate tooltip contexts. */}
       <TooltipProvider delayDuration={0}>
         <div className="grid gap-5 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[50px]">
-          {STARS.map((star, i) => {
-            return (
-              <div
-                className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow"
-                key={i}
-              >
-                <div className="xl:size-[200px] md:size-[160px] size-[120px]">
-                  <star.componentExample />
-                </div>
-
-                <h4 className="font-heading">Star {i + 1}</h4>
-
-                <div className="flex items-center gap-2">
-                  <ShadcnBtn command={command + `s${i + 1}.json`} />
-                  <CopyBtn code={star.code} />
-                </div>
-              </div>
-            )
-          })}
+          {STARS.map((_, i) => (
+            <StarItem key={i} index={i} />
+          ))}
         </div>
       </TooltipProvider>
     </>
