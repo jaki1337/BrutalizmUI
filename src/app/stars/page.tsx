@@ -8,6 +8,7 @@ import {
   PageWrapper,
 } from "@/components/app/page"
 
+import { CommandProvider } from "./command-context"
 import StarsGrid from "./stars-grid"
 
 export const metadata: Metadata = {
@@ -30,7 +31,9 @@ export default function Page() {
           for more info.
         </PageDescription>
       </PageHeader>
-      <StarsGrid />
+      <CommandProvider>
+        <StarsGrid />
+      </CommandProvider>
     </PageWrapper>
   )
 }
