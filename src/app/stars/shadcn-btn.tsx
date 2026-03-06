@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { useState } from "react"
+import React, { memo, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,13 +11,16 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+import { useCommand } from "./command-context"
+
+const ShadcnBtn = memo(({ starId }: { starId: string }) => {
   const [copied, setCopied] = useState(false)
+  const { commandPrefix } = useCommand()
 
   const handleCopy = () => {
     if (copied) return
 
-    navigator.clipboard.writeText(command)
+    navigator.clipboard.writeText(commandPrefix + starId)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -35,7 +38,11 @@ export default function ShadcnBtn({ command }: { command: string }) {
       </TooltipContent>
     </Tooltip>
   )
-}
+})
+
+ShadcnBtn.displayName = "ShadcnBtn"
+
+export default ShadcnBtn
 
 const ShadcnIcon = () => (
   <svg
