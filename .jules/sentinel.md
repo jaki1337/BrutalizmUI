@@ -1,0 +1,4 @@
+## 2026-03-07 - [XSS/CSS Injection Prevention in ChartStyle]
+**Vulnerability:** The `ChartStyle` component was injecting raw strings (IDs, keys, and colors) into a `<style>` block using `dangerouslySetInnerHTML`. This could allow for CSS injection or XSS if these values were user-controllable (e.g., if the application allowed users to customize their charts).
+**Learning:** Even internal configuration objects can be a vector for injection if their properties are treated as trusted in a sensitive context like a `<style>` tag.
+**Prevention:** Always sanitize any dynamic values injected into HTML or CSS blocks. For `<style>` tags, strip characters that can be used to break out of CSS declarations (`;`, `{`, `}`, `[`, `]`, `\`) or the `<style>` tag itself (`</style>`). Additionally, wrap attribute values in quotes in CSS selectors to ensure they are treated as literal strings.
