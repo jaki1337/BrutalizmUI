@@ -1,0 +1,4 @@
+## 2026-03-08 - [Skip to Content & Navigation Context]
+**Learning:** For a component-based Next.js app, 'Skip to content' links require consistent 'id' targets across different page layouts (e.g., standard pages, documentation pages, and the landing page). Using a shared 'PageWrapper' component helps, but specialized content components like 'DocPageContent' must also be updated to ensure the link always has a target. Adding 'aria-current="page"' to sidebar links significantly improves navigation context for screen reader users.
+
+**Action:** When adding accessibility features like skip links, audit all top-level layout components (PageWrapper, DocPageContent, etc.) to ensure the target ID is present and unique. Use 'aria-current' on all navigation elements that represent the current location.
