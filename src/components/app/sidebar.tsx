@@ -24,6 +24,7 @@ export default function Sidebar() {
           <Link
             key={id}
             href={`${item.href}`}
+            aria-current={item.href === pathname ? "page" : undefined}
             className={cn(
               "block border-b-4 border-r-4 border-border p-4 pl-7 text-lg font-base text-foreground/90 hover:bg-main/70 hover:text-main-foreground",
               item.href === pathname &&
