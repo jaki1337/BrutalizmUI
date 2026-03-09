@@ -1,0 +1,4 @@
+## 2025-05-14 - [CSS Injection in ChartStyle]
+**Vulnerability:** The `ChartStyle` component in `src/components/ui/chart.tsx` was using `dangerouslySetInnerHTML` to inject dynamic CSS without sanitizing the `id`, configuration keys, or color values. This could allow an attacker to perform CSS injection or break out of the `<style>` tag.
+**Learning:** Dynamic CSS generation from user-controlled configuration (like `ChartConfig`) is a common pattern in shadcn-based components that requires explicit sanitization to avoid injection vulnerabilities.
+**Prevention:** Always sanitize dynamic strings before injecting them into a `<style>` tag. Use a robust sanitization function that removes characters like `;`, `{`, `}`, `[`, `]`, and `\`, and explicitly prevents closure of the `<style>` tag by removing `</style>`.
