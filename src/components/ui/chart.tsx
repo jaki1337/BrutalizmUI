@@ -71,6 +71,20 @@ function ChartContainer({
   )
 }
 
+/**
+ * Sanitizes a string for use in dynamic CSS to prevent CSS injection.
+ * Removes characters that could be used to break out of a CSS rule or attribute selector,
+ * and prevents premature closure of the <style> tag.
+ *
+ * @see https://developer.mozilla.org/en-US/docs/Web/CSS/Attribute_selectors
+ */
+function sanitize(value: string) {
+  return value
+    .replace(/[;{}\[\]\\]/g, "")
+    .replace(/<\/style/gi, "")
+    .replace(/"/g, '\\"')
+}
+
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme || config.color,
@@ -86,13 +100,18 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${sanitize(id)}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    // We sanitize both the key and the color value to prevent CSS injection.
+    // CSS variable names should be alphanumeric or dashes, and color values
+    // can be keywords, hex, rgb, or var() functions.
+    return color
+      ? `  --color-${sanitize(key)}: ${sanitize(color)};`
+      : null
   })
   .join("\n")}
 }
