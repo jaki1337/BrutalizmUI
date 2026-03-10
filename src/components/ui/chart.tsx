@@ -80,19 +80,30 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const sanitize = (value: string) => {
+    // Remove characters that could be used for CSS injection
+    // and escape quotes. Also remove </style> to prevent tag breakout.
+    return value
+      .replace(/[;{}\[\]\\]/g, "")
+      .replace(/"/g, '\\"')
+      .replace(/<\/style>/gi, "")
+  }
+
+  const safeId = sanitize(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color ? `  --color-${sanitize(key)}: ${sanitize(color)};` : null
   })
   .join("\n")}
 }
