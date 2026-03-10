@@ -27,25 +27,33 @@ export function TableOfContents({ items }: TocProps) {
   }
 
   return (
-    <div className="overflow-y-auto toc-scrollbar">
+    <nav
+      className="overflow-y-auto toc-scrollbar"
+      aria-label="Table of contents"
+    >
       <h3 className="text-xl p-3 font-bold">On this page</h3>
-      <div>
+      <ul className="list-none m-0 p-0">
         {items.map(({ depth, id, value }) => (
-          <a
+          <li
             key={id}
-            href={`#${id}`}
-            className={cn(
-              "block border-t-3 text-foreground border-t-border last:border-b-3 last:border-b-border hover:bg-main/70 hover:text-main-foreground font-base py-1 pr-3",
-              depth === 2 ? "pl-3" : depth === 3 ? "pl-6" : "pl-9",
-              id === activeHeading &&
-                "bg-main hover:bg-main text-main-foreground",
-            )}
+            className="border-t-3 border-t-border last:border-b-3 last:border-b-border"
           >
-            {value}
-          </a>
+            <a
+              href={`#${id}`}
+              aria-current={id === activeHeading ? "location" : undefined}
+              className={cn(
+                "block text-foreground hover:bg-main/70 hover:text-main-foreground font-base py-1 pr-3",
+                depth === 2 ? "pl-3" : depth === 3 ? "pl-6" : "pl-9",
+                id === activeHeading &&
+                  "bg-main hover:bg-main text-main-foreground",
+              )}
+            >
+              {value}
+            </a>
+          </li>
         ))}
-      </div>
-    </div>
+      </ul>
+    </nav>
   )
 }
 
