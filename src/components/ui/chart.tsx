@@ -71,6 +71,19 @@ function ChartContainer({
   )
 }
 
+/**
+ * Sanitizes a string for use in a CSS context to prevent injection.
+ * It strips characters that break CSS context (e.g., ; { } [ ] \) and
+ * prevents breaking out of the <style> tag.
+ * This is crucial to prevent XSS/CSS injection via dangerouslySetInnerHTML.
+ */
+function sanitizeCSS(str: string) {
+  return str
+    .replace(/[;{}[\]\\]/g, "") // Remove characters that break CSS context
+    .replace(/['"]/g, "") // Remove quotes
+    .replace(/<\/style/gi, "") // Prevent breaking out of the <style> tag
+}
+
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
   const colorConfig = Object.entries(config).filter(
     ([, config]) => config.theme || config.color,
@@ -80,19 +93,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const sanitizedId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${sanitizedId}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color
+      ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};`
+      : null
   })
   .join("\n")}
 }
