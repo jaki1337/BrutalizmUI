@@ -1,0 +1,4 @@
+## 2026-03-15 - Prevent CSS injection in Chart component
+**Vulnerability:** Dynamic user-controlled values (ID, key, and color) were being directly injected into a `<style>` block using `dangerouslySetInnerHTML` without sanitization. This could allow an attacker to break out of the CSS context and execute arbitrary CSS or terminate the style tag to perform XSS.
+**Learning:** Browser parsers treat HTML tags within `<style>` blocks (when injected via `dangerouslySetInnerHTML`) as case-insensitive. Robust sanitization must use the `i` flag in regex and match the start of the tag broadly (e.g., `</style`) to prevent termination variations.
+**Prevention:** Always sanitize any dynamic data injected into `<style>` or `<script>` blocks using `dangerouslySetInnerHTML`. Use a robust sanitization utility that strips characters capable of breaking the language context (like `; { } [ ] \` for CSS) and prevents tag termination.
