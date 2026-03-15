@@ -35,6 +35,20 @@ function useChart() {
   return context
 }
 
+/**
+ * Sanitizes a string to be used safely in a CSS context within a <style> block.
+ * This prevents CSS injection and XSS by:
+ * 1. Stripping characters that can break out of a CSS rule or property: ; { } [ ] \
+ * 2. Removing all quotes to prevent breaking out of attribute selectors or property values.
+ * 3. Broadly matching and removing </style tags to prevent premature style block termination.
+ */
+function sanitizeCSS(str: string): string {
+  return str
+    .replace(/[;{}[\]\\]/g, "")
+    .replace(/["']/g, "")
+    .replace(/<\/style/gi, "")
+}
+
 function ChartContainer({
   id,
   className,
@@ -86,13 +100,15 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${sanitizeCSS(id)}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color
+      ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};`
+      : null
   })
   .join("\n")}
 }
