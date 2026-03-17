@@ -28,6 +28,7 @@ export default function Page() {
           <a
             className="underline"
             target="_blank"
+            rel="noopener noreferrer"
             href="https://x.com/samuelbreznjak"
           >
             dm me
