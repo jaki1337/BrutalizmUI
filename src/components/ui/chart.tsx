@@ -9,6 +9,17 @@ import { cn } from "@/lib/utils"
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
+/**
+ * Sanitize strings used in CSS injection to prevent CSS injection and XSS.
+ * Removes characters that break CSS context and prevents style tag termination.
+ */
+function sanitizeCSS(value: string) {
+  return value
+    .replace(/[;{}[\]\\]/g, "") // Remove characters that break CSS context
+    .replace(/["']/g, "") // Remove quotes
+    .replace(/<\/style/gi, "") // Prevent </style> tag termination
+}
+
 export type ChartConfig = {
   [k in string]: {
     label?: React.ReactNode
@@ -80,19 +91,21 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const sanitizedId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${sanitizedId}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};` : null
   })
   .join("\n")}
 }
