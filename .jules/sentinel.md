@@ -1,0 +1,4 @@
+## 2025-05-15 - CSS Injection Vulnerability in Chart Component
+**Vulnerability:** The `ChartStyle` component in `src/components/ui/chart.tsx` used `dangerouslySetInnerHTML` to inject a `<style>` block containing CSS variables derived from the `config` object. This could allow for CSS injection or XSS if the `id`, `key`, or `color` values were maliciously crafted.
+**Learning:** Browser parsers treat HTML tags within `<style>` blocks (when injected via `dangerouslySetInnerHTML`) as case-insensitive. Robust sanitization must use the `i` flag in regex and match the start of the tag broadly (e.g., `</style >`) to prevent termination variations like `</style >` from being executed.
+**Prevention:** Always sanitize dynamic values before injecting them into a `<style>` tag. A `sanitizeCSS` utility should strip characters that break CSS context (`; { } [ ] \`), remove quotes (`"` and `'`), and prevent `<style>` tag termination using a case-insensitive match for `</style`.
