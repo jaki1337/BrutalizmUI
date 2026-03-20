@@ -1,0 +1,4 @@
+## 2024-03-20 - Fix CSS Injection in Chart component
+**Vulnerability:** User-provided `config` values (keys and colors) and the `id` prop were directly injected into a `<style>` tag using `dangerouslySetInnerHTML`. An attacker could potentially pass a malicious `id` (e.g., `id="] } body { display:none } [data-chart=test"`) to inject arbitrary CSS or even attempt to close the style tag and inject a script.
+**Learning:** Raw input should never be directly injected into a `<style>` block, especially when using `dangerouslySetInnerHTML`. Browser parsers treat HTML tags within `<style>` blocks as case-insensitive, meaning `</style>` variations must be handled.
+**Prevention:** Implement a `sanitizeCSS` utility to strip characters that break CSS context (`; { } [ ] \`), remove quotes, and block `</style` tags before dynamic injection.

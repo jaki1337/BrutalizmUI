@@ -6,6 +6,13 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+function sanitizeCSS(value: string) {
+  return value
+    .replace(/[;{}|[\]\\]/g, "") // remove characters that break CSS context
+    .replace(/["']/g, "") // remove all quotes
+    .replace(/<\/style/gi, "") // prevent </style> tag injection
+}
+
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
@@ -84,20 +91,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+          .map(([theme, prefix]) => {
+            const sanitizedId = sanitizeCSS(id)
+            return `
+${prefix} [data-chart=${sanitizedId}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    const sanitizedKey = sanitizeCSS(key)
+    const sanitizedColor = color ? sanitizeCSS(color) : null
+    return sanitizedColor ? `  --color-${sanitizedKey}: ${sanitizedColor};` : null
   })
   .join("\n")}
 }
-`,
-          )
+`
+          })
           .join("\n"),
       }}
     />
