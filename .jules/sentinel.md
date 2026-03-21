@@ -1,0 +1,4 @@
+## 2025-05-15 - CSS Injection in Chart Component
+**Vulnerability:** Unsanitized user-controlled values (like colors or keys) being injected into a `<style>` block via `dangerouslySetInnerHTML`.
+**Learning:** Browser parsers treat HTML tags within `<style>` blocks as case-insensitive. Robust sanitization must use the `i` flag in regex and match the start of the tag broadly (e.g., `</style >`) to prevent termination variations from being executed. Aggressive sanitization (stripping `;`, `[`, `]`, etc.) can break valid CSS like `oklch()` or `var()`, leading to functional regressions.
+**Prevention:** Only sanitize characters that strictly allow breaking the context (like `{` and `}`) and ensure `</style` tags are blocked. Prefer using standard CSS variables via the `style` prop whenever possible, rather than generating dynamic `<style>` tags.
