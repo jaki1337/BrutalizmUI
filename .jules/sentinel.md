@@ -1,0 +1,4 @@
+## 2025-05-15 - [CSS Injection in ChartStyle]
+**Vulnerability:** The `ChartStyle` component used `dangerouslySetInnerHTML` to inject a `<style>` block containing dynamic CSS variables derived from `config` keys and values, as well as a chart `id`. This allowed for potential CSS injection or XSS if these values were user-controlled, as an attacker could break out of the style rule or the `<style>` tag itself.
+**Learning:** Browser parsers treat HTML tags within `<style>` blocks as case-insensitive when injected via `dangerouslySetInnerHTML`. A simple regex like `</style>` is insufficient; it must handle variations like `</style >` using the `i` flag and a broader match.
+**Prevention:** Always sanitize any string being injected into a `<style>` block. Use a utility like `sanitizeCSS` to strip characters that can break CSS rules (`{`, `}`, `;`) and filter out potential tag terminators like `</style>` with robust, case-insensitive regex.
