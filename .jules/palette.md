@@ -1,0 +1,3 @@
+## 2026-03-22 - [Tooltip Accessibility for Icon-only Buttons]
+**Learning:** Icon-only buttons (GitHub, Twitter, Theme Toggle) provide no visual context to sighted users without hover states. Using Tooltips with standard ARIA labels ensures both screen reader users and sighted users understand the action before interaction. In this project, TooltipProvider must be integrated locally as it's not present at the root layout.
+**Action:** Always wrap icon-only interactive elements in Tooltips and ensure they have descriptive aria-labels. Verify that TooltipProvider is available in the component hierarchy.
