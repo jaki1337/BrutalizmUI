@@ -1,0 +1,3 @@
+## 2025-03-24 - Accessibility: Skip to Content Link
+**Learning:** In neobrutalist designs with complex headers and navigation, keyboard users experience significant friction when navigating between pages. A 'Skip to Content' link is a low-effort, high-impact a11y win. Using `tabIndex={-1}` on the target container allows it to receive programmatic focus without interfering with the natural tab order.
+**Action:** Always ensure the primary content area of every page is wrapped in an element with `id="main-content"`, `tabIndex={-1}`, and `outline-hidden` to support semantic structure and reliable focus management.
