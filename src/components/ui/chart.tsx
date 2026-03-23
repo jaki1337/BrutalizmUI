@@ -6,6 +6,12 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+// Sanitize CSS input to prevent injection attacks.
+// Strips curly braces, semicolons, and blocks </style tags to prevent breaking out of the style block or XSS.
+const sanitizeCSS = (str: string) => {
+  return str.replace(/[{};]/g, "").replace(/<\/style/gi, "")
+}
+
 // Format: { THEME_NAME: CSS_SELECTOR }
 const THEMES = { light: "", dark: ".dark" } as const
 
@@ -86,13 +92,15 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${sanitizeCSS(id)}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color
+      ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};`
+      : null
   })
   .join("\n")}
 }
