@@ -1,0 +1,3 @@
+## 2025-03-05 - Optimize /stars gallery re-renders
+**Learning:** In a data-heavy grid component (like 40+ SVGs), holding shared state in a parent component causes the entire grid to re-render whenever the state changes. Using a split-context pattern (separating state value from the setter) allows individual grid items to consume the state directly, and when combined with `React.memo`, it prevents redundant re-renders of static parts of the card (like complex SVGs).
+**Action:** Apply the split-context pattern and `React.memo` for shared state consumed by large lists or grids to isolate re-renders to only the components that actually need to update.
