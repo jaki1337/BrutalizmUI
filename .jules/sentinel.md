@@ -1,0 +1,4 @@
+## 2025-05-14 - CSS Injection in ChartStyle component
+**Vulnerability:** The `ChartStyle` component used `dangerouslySetInnerHTML` to inject CSS variables derived from `ChartConfig` and `id` props without sanitization. An attacker could potentially inject arbitrary CSS or close the `<style>` tag to execute malicious scripts.
+**Learning:** Browser parsers treat HTML tags within `<style>` blocks (when injected via `dangerouslySetInnerHTML`) as case-insensitive. Robust sanitization must use the `i` flag in regex and match the start of the tag broadly (e.g., `</style >`) to prevent termination variations like `</style >` from being executed.
+**Prevention:** Always sanitize dynamic content injected into `<style>` blocks. Strip characters like `{`, `}`, `;` and block `</style>` tags. Quote attribute selectors for better robustness.
