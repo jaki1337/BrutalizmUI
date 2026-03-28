@@ -35,6 +35,15 @@ function useChart() {
   return context
 }
 
+function sanitizeCSS(value: string) {
+  // Strips characters that could be used for CSS injection while preserving
+  // parentheses needed for functions like oklch() and var().
+  return value
+    .replace(/[;{}'"]/g, "")
+    .replace(/<\/style>/gi, "")
+    .trim()
+}
+
 function ChartContainer({
   id,
   className,
@@ -80,19 +89,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const safeId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color
+      ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};`
+      : null
   })
   .join("\n")}
 }
