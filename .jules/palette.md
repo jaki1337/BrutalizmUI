@@ -1,0 +1,3 @@
+## 2025-03-24 - Global Tooltip Provider Implementation
+**Learning:** For tooltips to work consistently across the application, especially for icon-only components in persistent UI like the Navbar, the `TooltipProvider` must be established at the root layout. This ensures all child components have access to the Radix tooltip context. Using a `delayDuration` of 0ms provides immediate feedback that matches the "snappy" feel of neobrutalism.
+**Action:** Always verify if a `TooltipProvider` is already present in the root layout before adding tooltips; if not, wrap the application carefully to avoid excessive re-indentation in the diff.
