@@ -89,7 +89,11 @@ export function DocPageContent({ doc }: { doc: Doc }) {
                 </p>
               )}
               {shadcnDocsLink && (
-                <a href={shadcnDocsLink} target="_blank" rel="noopener noreferrer">
+                <a
+                  href={shadcnDocsLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <Badge className="gap-2">
                     shadcn/ui docs
                     <ExternalLink />
