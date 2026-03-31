@@ -35,6 +35,20 @@ function useChart() {
   return context
 }
 
+/**
+ * Sanitize a string for safe use in a CSS context to prevent injection.
+ * Strips characters that could be used for CSS injection and blocks </style> tags.
+ */
+function sanitizeCSS(value: string | undefined): string {
+  if (!value) return ""
+  // Strip characters that could be used for CSS injection: { } ; " '
+  // Also block </style> to prevent escaping the style tag
+  return value
+    .replace(/[{};"']/g, "")
+    .replace(/<\/style>/gi, "")
+    .trim()
+}
+
 function ChartContainer({
   id,
   className,
@@ -80,19 +94,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const safeId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    const safeKey = sanitizeCSS(key)
+    const safeColor = sanitizeCSS(color)
+    return color ? `  --color-${safeKey}: ${safeColor};` : null
   })
   .join("\n")}
 }
