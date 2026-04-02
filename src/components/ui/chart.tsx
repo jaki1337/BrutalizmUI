@@ -35,6 +35,15 @@ function useChart() {
   return context
 }
 
+const sanitizeCSS = (str: string) => {
+  // strip any characters that can be used for CSS injection or breaking out of style tag
+  // and block </style> tags
+  return str
+    .replace(/[{} ;"']/g, "")
+    .replace(/<\/style>/gi, "")
+    .trim()
+}
+
 function ChartContainer({
   id,
   className,
@@ -48,7 +57,7 @@ function ChartContainer({
   >["children"]
 }) {
   const uniqueId = React.useId()
-  const chartId = `chart-${id || uniqueId.replace(/:/g, "")}`
+  const chartId = `chart-${sanitizeCSS(id || uniqueId.replace(/:/g, ""))}`
 
   return (
     <ChartContext.Provider value={{ config }}>
@@ -80,19 +89,23 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const safeId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${safeId}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    const safeKey = sanitizeCSS(key)
+    const safeColor = color ? sanitizeCSS(color) : null
+    return safeColor ? `  --color-${safeKey}: ${safeColor};` : null
   })
   .join("\n")}
 }
