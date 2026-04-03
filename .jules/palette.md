@@ -1,0 +1,3 @@
+## 2025-05-14 - Global Accessibility and UX Enhancement
+**Learning:** In a neobrutalist design system, accessibility features like "Skip to Content" and tooltips can be seamlessly integrated by following the existing high-contrast and bold-border aesthetic. Global tooltip support is best implemented by wrapping the root layout in a `TooltipProvider` with 0ms delay to ensure immediate and consistent feedback across all navigation elements.
+**Action:** Always wrap the application root in a `TooltipProvider` and provide a "Skip to Content" link as the first focusable element to ensure baseline accessibility and consistent interaction patterns.
