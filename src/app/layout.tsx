@@ -6,8 +6,10 @@ import { DM_Sans } from "next/font/google"
 import Navbar from "@/components/app/navbar"
 import ScrollToTop from "@/components/app/scroll-to-top"
 import SetStylingPref from "@/components/app/set-styling-pref"
+import SkipToContent from "@/components/app/skip-to-content"
 import { ThemeProvider } from "@/components/app/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip"
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -60,17 +62,22 @@ export default function RootLayout({
   return (
     <html className="scroll-smooth" suppressHydrationWarning lang="en">
       <body className={dmSans.className}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            disableTransitionOnChange
-          >
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          disableTransitionOnChange
+        >
+          <TooltipProvider delayDuration={0}>
+            <SkipToContent />
             <Navbar />
-            {children}
+            <main id="main-content" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
             <SetStylingPref />
             <ScrollToTop />
             <Toaster />
-          </ThemeProvider>
+          </TooltipProvider>
+        </ThemeProvider>
       </body>
     </html>
   )
