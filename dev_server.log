@@ -1,0 +1,31 @@
+
+> brutalizmui@ dev /app
+> next dev
+
+[32m[VELITE][0m building...
+[32m[VELITE][0m build finished in 16290.92ms
+[32m[VELITE][0m watching for changes in 'src/markdown'
+   ▲ Next.js 15.2.0
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.2:3000
+
+ ✓ Starting...
+ ✓ Ready in 2.5s
+ ○ Compiling / ...
+ ✓ Compiled / in 17.6s (4653 modules)
+ GET / 200 in 21851ms
+ ✓ Compiled in 4.3s (2136 modules)
+ ✓ Compiled in 763ms (2136 modules)
+ ✓ Compiled in 603ms (2136 modules)
+ ✓ Compiled in 626ms (2136 modules)
+ ✓ Compiled in 609ms (2136 modules)
+ ✓ Compiled in 767ms (2136 modules)
+ ○ Compiling /docs ...
+ ✓ Compiled /docs in 10.9s (4702 modules)
+ GET /docs 200 in 11882ms
+ ✓ Compiled in 1816ms (2142 modules)
+ ✓ Compiled in 703ms (2142 modules)
+ ✓ Compiled in 805ms (2142 modules)
+ ✓ Compiled in 662ms (2142 modules)
+ ELIFECYCLE  Command failed.
+[?25h
