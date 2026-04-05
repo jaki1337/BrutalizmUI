@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { useState } from "react"
+import { memo, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,13 +11,20 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+import { useCommandValue } from "@/app/stars/command-context"
+
+/**
+ * ShadcnBtn consumes the CommandValueContext to stay updated with the selected package manager command.
+ * It is memoized to prevent re-renders unless the context value or its own state changes.
+ */
+const ShadcnBtn = memo(({ id }: { id: string }) => {
+  const command = useCommandValue()
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
     if (copied) return
 
-    navigator.clipboard.writeText(command)
+    navigator.clipboard.writeText(command + id + ".json")
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
@@ -35,7 +42,11 @@ export default function ShadcnBtn({ command }: { command: string }) {
       </TooltipContent>
     </Tooltip>
   )
-}
+})
+
+ShadcnBtn.displayName = "ShadcnBtn"
+
+export default ShadcnBtn
 
 const ShadcnIcon = () => (
   <svg

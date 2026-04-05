@@ -17,8 +17,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default:
-      "BrutalizmUI - Start making neobrutalism layouts today",
+    default: "BrutalizmUI - Start making neobrutalism layouts today",
     template: `%s - BrutalizmUI`,
   },
   description:
@@ -60,17 +59,17 @@ export default function RootLayout({
   return (
     <html className="scroll-smooth" suppressHydrationWarning lang="en">
       <body className={dmSans.className}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            disableTransitionOnChange
-          >
-            <Navbar />
-            {children}
-            <SetStylingPref />
-            <ScrollToTop />
-            <Toaster />
-          </ThemeProvider>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          disableTransitionOnChange
+        >
+          <Navbar />
+          {children}
+          <SetStylingPref />
+          <ScrollToTop />
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
