@@ -1,0 +1,4 @@
+## 2025-05-14 - CSS Injection in ChartStyle
+**Vulnerability:** Directly interpolating dynamic data (chart IDs, config keys, and color variables) into a `<style>` tag via `dangerouslySetInnerHTML` created a CSS injection vector.
+**Learning:** Even internal configuration objects can be a vulnerability if their keys or values are used in sensitive contexts like raw CSS without sanitization. In Next.js/React applications, the `dangerouslySetInnerHTML` prop on `<style>` tags is a common place for this to occur.
+**Prevention:** Always sanitize any dynamic value before injecting it into a CSS block. Use a utility like `sanitizeCSS` to strip characters that allow breaking out of selectors or rule blocks (e.g., `{`, `}`, `;`, `"`). Additionally, ensure attribute selectors are properly quoted for robustness.
