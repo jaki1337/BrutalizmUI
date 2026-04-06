@@ -1,0 +1,3 @@
+## 2025-03-24 - Accessibility: Skip to Content Pattern
+**Learning:** To ensure correct visibility of skip-to-content links in Tailwind 4, the `sr-only` class must be overridden with `focus:not-sr-only`, `focus:fixed` (or `absolute`), and dimensional resets like `focus:h-auto focus:w-auto`. Additionally, neobrutalist design requires `shadow-shadow`, `border-2`, and `bg-main` for focus states to remain consistent with the project's visual language.
+**Action:** Use the `SkipToContent` component as the first child of the `ThemeProvider` and mark main content areas with `id="main-content"` and `tabIndex={-1}` for reliable keyboard navigation.
