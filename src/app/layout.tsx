@@ -4,6 +4,7 @@ import type { Metadata } from "next"
 import { DM_Sans } from "next/font/google"
 
 import Navbar from "@/components/app/navbar"
+import SkipToContent from "@/components/app/skip-to-content"
 import ScrollToTop from "@/components/app/scroll-to-top"
 import SetStylingPref from "@/components/app/set-styling-pref"
 import { ThemeProvider } from "@/components/app/theme-provider"
@@ -65,6 +66,7 @@ export default function RootLayout({
             defaultTheme="light"
             disableTransitionOnChange
           >
+            <SkipToContent />
             <Navbar />
             {children}
             <SetStylingPref />
