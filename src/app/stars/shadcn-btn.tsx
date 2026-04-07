@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { useState } from "react"
+import React, { memo, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,31 +11,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
-  const [copied, setCopied] = useState(false)
-
-  const handleCopy = () => {
-    if (copied) return
-
-    navigator.clipboard.writeText(command)
-    setCopied(true)
-    setTimeout(() => setCopied(false), 2000)
-  }
-
-  return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <Button onClick={handleCopy} variant="noShadow">
-          Copy
-          {copied ? <Check className="size-[18px]" /> : <ShadcnIcon />}
-        </Button>
-      </TooltipTrigger>
-      <TooltipContent>
-        <p>Copy Shadcn CLI command</p>
-      </TooltipContent>
-    </Tooltip>
-  )
-}
+import { useCommandValue } from "./command-context"
 
 const ShadcnIcon = () => (
   <svg
@@ -67,3 +43,34 @@ const ShadcnIcon = () => (
     </defs>
   </svg>
 )
+
+const ShadcnBtn = memo(({ index }: { index: number }) => {
+  const [copied, setCopied] = useState(false)
+  const command = useCommandValue()
+
+  const handleCopy = () => {
+    if (copied) return
+
+    navigator.clipboard.writeText(command + `s${index}.json`)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <Button onClick={handleCopy} variant="noShadow">
+          Copy
+          {copied ? <Check className="size-[18px]" /> : <ShadcnIcon />}
+        </Button>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p>Copy Shadcn CLI command</p>
+      </TooltipContent>
+    </Tooltip>
+  )
+})
+
+ShadcnBtn.displayName = "ShadcnBtn"
+
+export default ShadcnBtn
