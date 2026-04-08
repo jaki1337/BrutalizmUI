@@ -1,0 +1,3 @@
+## 2025-05-14 - Skip to Content Implementation in Tailwind 4
+**Learning:** In Tailwind 4, the `sr-only` utility is more aggressive. To make a "Skip to Content" link visible on focus, `focus:not-sr-only` alone may not be enough if the element was originally constrained. It requires explicit layout resets such as `focus:fixed`, `focus:w-auto`, and `focus:h-auto` to properly break out of the screen-reader-only state and appear correctly in the UI.
+**Action:** When implementing skip-to-content links or other focus-visible accessibility helpers, always supplement `focus:not-sr-only` with positioning and dimension resets to ensure visual consistency across all screen sizes.
