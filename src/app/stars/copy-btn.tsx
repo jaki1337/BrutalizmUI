@@ -2,7 +2,7 @@
 
 import { Check, Copy } from "lucide-react"
 
-import { useState } from "react"
+import React, { useState, memo } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,7 +11,8 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function CopyBtn({ code }: { code: string }) {
+// CopyBtn is memoized to prevent re-renders when package manager (context) changes.
+const CopyBtn = memo(({ code }: { code: string }) => {
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
@@ -39,4 +40,8 @@ export default function CopyBtn({ code }: { code: string }) {
       </TooltipContent>
     </Tooltip>
   )
-}
+})
+
+CopyBtn.displayName = "CopyBtn"
+
+export default CopyBtn
