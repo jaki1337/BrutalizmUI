@@ -18,18 +18,22 @@ import {
   CommandSeparator,
 } from "@/components/ui/command"
 
-export default function Search() {
-  const DOCS_LINKS = [
-    {
-      heading: "Getting started",
-      links: [...GETTING_STARTED_LINKS],
-    },
-    {
-      heading: "Components",
-      links: [...COMPONENTS_LINKS],
-    },
-  ]
+/**
+ * Static documentation links moved outside the component to prevent
+ * recreation on every render, improving performance.
+ */
+const DOCS_LINKS = [
+  {
+    heading: "Getting started",
+    links: [...GETTING_STARTED_LINKS],
+  },
+  {
+    heading: "Components",
+    links: [...COMPONENTS_LINKS],
+  },
+]
 
+export default function Search() {
   const router = useRouter()
 
   const [open, setOpen] = useState(false)
