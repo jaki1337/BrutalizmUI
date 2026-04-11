@@ -199,7 +199,7 @@ export default function Home() {
                         <img
                           className="size-10 sm:size-12 rounded-base border-2 border-border"
                           src={`${pfp.src}`}
-                          alt="pfp"
+                          alt={`${fullName}'s profile picture`}
                         />
 
                         <div>
