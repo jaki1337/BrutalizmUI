@@ -7,6 +7,18 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const nextConfig = withMDX({
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "hips.hearstapps.com",
+      },
+      {
+        protocol: "https",
+        hostname: "github.com",
+      },
+    ],
+  },
   async redirects() {
     return [
       {
