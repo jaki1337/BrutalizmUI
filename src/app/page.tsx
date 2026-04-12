@@ -196,6 +196,7 @@ export default function Home() {
                       key={index}
                     >
                       <div className="flex items-center sm:gap-5 gap-3">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           className="size-10 sm:size-12 rounded-base border-2 border-border"
                           src={`${pfp.src}`}
