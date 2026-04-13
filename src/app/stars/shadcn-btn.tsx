@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react"
 
-import { useState } from "react"
+import { useContext, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,13 +11,16 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+import { CommandValueContext } from "./stars-grid"
+
+export default function ShadcnBtn({ id }: { id: string }) {
+  const command = useContext(CommandValueContext)
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
     if (copied) return
 
-    navigator.clipboard.writeText(command)
+    navigator.clipboard.writeText(command + id)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
