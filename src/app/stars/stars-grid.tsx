@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import React, { createContext, useState } from "react"
 
 import STARS from "@/data/stars"
 
@@ -17,6 +17,35 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 
 import CopyBtn from "./copy-btn"
 import ShadcnBtn from "./shadcn-btn"
+
+export const CommandValueContext = createContext<string>("")
+
+const StarItem = React.memo(
+  ({
+    star,
+    index,
+  }: {
+    star: (typeof STARS)[number]
+    index: number
+  }) => {
+    return (
+      <div className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow">
+        <div className="xl:size-[200px] md:size-[160px] size-[120px]">
+          <star.componentExample />
+        </div>
+
+        <h4 className="font-heading">Star {index + 1}</h4>
+
+        <div className="flex items-center gap-2">
+          <ShadcnBtn id={`s${index + 1}.json`} />
+          <CopyBtn code={star.code} />
+        </div>
+      </div>
+    )
+  },
+)
+
+StarItem.displayName = "StarItem"
 
 export default function StarsGrid() {
   const [command, setCommand] = useState(
@@ -58,27 +87,13 @@ export default function StarsGrid() {
 
       {/* One provider for all cards avoids creating 40 duplicate tooltip contexts. */}
       <TooltipProvider delayDuration={0}>
-        <div className="grid gap-5 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[50px]">
-          {STARS.map((star, i) => {
-            return (
-              <div
-                className="flex items-center gap-4 p-5 justify-center flex-col border-2 border-border bg-secondary-background rounded-base shadow-shadow"
-                key={i}
-              >
-                <div className="xl:size-[200px] md:size-[160px] size-[120px]">
-                  <star.componentExample />
-                </div>
-
-                <h4 className="font-heading">Star {i + 1}</h4>
-
-                <div className="flex items-center gap-2">
-                  <ShadcnBtn command={command + `s${i + 1}.json`} />
-                  <CopyBtn code={star.code} />
-                </div>
-              </div>
-            )
-          })}
-        </div>
+        <CommandValueContext.Provider value={command}>
+          <div className="grid gap-5 xl:grid-cols-4 lg:grid-cols-3 sm:grid-cols-2 grid-cols-1 xl:gap-[50px]">
+            {STARS.map((star, i) => (
+              <StarItem key={i} star={star} index={i} />
+            ))}
+          </div>
+        </CommandValueContext.Provider>
       </TooltipProvider>
     </>
   )
