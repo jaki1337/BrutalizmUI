@@ -4,7 +4,10 @@ import Link from "next/link"
 
 export default function NotFound() {
   return (
-    <div className="text-foreground max-h-[100dvh] h-[100dvh] portrait:max-h-[100dvh] portrait:h-[100dvh] w-full flex items-center justify-center bg-background prose-headings:font-heading prose-h1:md:text-5xl prose-h1:text-3xl">
+    <div
+      id="main-content"
+      className="text-foreground max-h-[100dvh] h-[100dvh] portrait:max-h-[100dvh] portrait:h-[100dvh] w-full flex items-center justify-center bg-background prose-headings:font-heading prose-h1:md:text-5xl prose-h1:text-3xl"
+    >
       <div className="flex flex-col items-center text-center max-w-(--breakpoint-xl) px-5">
         <h1 className="leading-normal">404 Not Found</h1>
 
