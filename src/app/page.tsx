@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react"
 
 import "@/styling/marquee.css"
 
+import Image from "next/image"
 import Link from "next/link"
 
 import reviews from "@/data/reviews"
@@ -196,10 +197,13 @@ export default function Home() {
                       key={index}
                     >
                       <div className="flex items-center sm:gap-5 gap-3">
-                        <img
+                        {/* ⚡ OPTIMIZATION: Using Next.js Image with static imports for automatic optimization and resizing. */}
+                        <Image
                           className="size-10 sm:size-12 rounded-base border-2 border-border"
-                          src={`${pfp.src}`}
-                          alt="pfp"
+                          src={pfp}
+                          alt={fullName}
+                          width={48}
+                          height={48}
                         />
 
                         <div>
