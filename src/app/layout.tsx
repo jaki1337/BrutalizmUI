@@ -60,17 +60,23 @@ export default function RootLayout({
   return (
     <html className="scroll-smooth" suppressHydrationWarning lang="en">
       <body className={dmSans.className}>
-          <ThemeProvider
-            attribute="class"
-            defaultTheme="light"
-            disableTransitionOnChange
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          disableTransitionOnChange
+        >
+          <a
+            href="#main-content"
+            className="fixed left-4 top-4 z-50 -translate-y-20 rounded-base border-2 border-black bg-main px-4 py-2 font-heading shadow-shadow transition-transform focus:translate-y-0 focus-visible:ring-2 focus-visible:ring-black"
           >
-            <Navbar />
-            {children}
-            <SetStylingPref />
-            <ScrollToTop />
-            <Toaster />
-          </ThemeProvider>
+            Skip to content
+          </a>
+          <Navbar />
+          {children}
+          <SetStylingPref />
+          <ScrollToTop />
+          <Toaster />
+        </ThemeProvider>
       </body>
     </html>
   )
