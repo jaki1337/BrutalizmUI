@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import { cn } from "@/lib/utils"
 
 type Props = {
@@ -14,10 +16,16 @@ export default function ImageCard({ imageUrl, caption, className }: Props) {
         className,
       )}
     >
-      <img className="w-full aspect-4/3" src={imageUrl} alt="image" />
-      <figcaption className="border-t-2 text-main-foreground border-border p-4">
-        {caption}
-      </figcaption>
+      <div className="relative aspect-4/3 w-full border-b-2 border-border">
+        <Image
+          className="object-cover"
+          src={imageUrl}
+          alt={caption}
+          fill
+          sizes="(max-width: 768px) 100vw, 250px"
+        />
+      </div>
+      <figcaption className="text-main-foreground p-4">{caption}</figcaption>
     </figure>
   )
 }
