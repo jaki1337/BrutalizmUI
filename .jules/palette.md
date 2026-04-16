@@ -1,0 +1,3 @@
+## 2025-03-24 - [Accessibility] Icon-only Interactive Elements
+**Learning:** Several interactive elements in the global navigation and search components were implemented as icon-only or with minimalist text that is hidden on mobile, lacking explicit ARIA labels. In a neobrutalist design system where visual boundaries are sharp but labels might be sparse, this creates significant barriers for screen reader users.
+**Action:** Always audit icon-only buttons and links (like those in `navbar.tsx` and `search.tsx`) for explicit `aria-label` or `sr-only` text. Ensure that when text is hidden responsively, the accessible name remains available.
