@@ -1,0 +1,3 @@
+## 2025-05-22 - Next.js Image Optimization
+**Learning:** Replacing standard <img> tags with Next.js <Image /> component significantly improves performance by providing automatic resizing, optimization, and lazy loading. Remote images require explicit configuration in next.config.mjs via remotePatterns.
+**Action:** Always prefer <Image /> over <img> for static and dynamic assets. Ensure remote hostnames are added to next.config.mjs.
