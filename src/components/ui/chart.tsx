@@ -71,33 +71,51 @@ function ChartContainer({
   )
 }
 
+/**
+ * Sanitizes a string for use in CSS to prevent injection.
+ * Strips characters like { } < > ; " ' \ and replaces spaces with hyphens in identifiers.
+ */
+const sanitizeCSS = (str: string, isIdentifier = false) => {
+  const sanitized = str.replace(/[{}<>;"'\\]/g, "")
+  return isIdentifier ? sanitized.replace(/\s+/g, "-") : sanitized
+}
+
 const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
-  const colorConfig = Object.entries(config).filter(
-    ([, config]) => config.theme || config.color,
+  const colorConfig = React.useMemo(
+    () =>
+      Object.entries(config).filter(
+        ([, config]) => config.theme || config.color,
+      ),
+    [config],
   )
 
   if (!colorConfig.length) {
     return null
   }
 
+  const safeId = sanitizeCSS(id, true)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
-          .map(
-            ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
-${colorConfig
-  .map(([key, itemConfig]) => {
-    const color =
-      itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
-      itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
-  })
-  .join("\n")}
-}
-`,
-          )
+          .map(([theme, prefix]) => {
+            const styles = colorConfig
+              .map(([key, itemConfig]) => {
+                const color =
+                  itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
+                  itemConfig.color
+                return color
+                  ? `  --color-${sanitizeCSS(key, true)}: ${sanitizeCSS(color)};`
+                  : null
+              })
+              .filter(Boolean)
+              .join("\n")
+
+            return styles
+              ? `${prefix} [data-chart=${safeId}] {\n${styles}\n}`
+              : ""
+          })
           .join("\n"),
       }}
     />
