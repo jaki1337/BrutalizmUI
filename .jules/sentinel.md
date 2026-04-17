@@ -1,0 +1,4 @@
+## 2026-04-17 - CSS Injection Protection in Chart Component
+**Vulnerability:** Potential CSS injection in `ChartStyle` component. The component used `dangerouslySetInnerHTML` to inject user-provided configuration (keys and colors) and component props (`id`) directly into a `<style>` tag without sanitization. This could allow an attacker to break out of the CSS context and inject arbitrary CSS or even HTML (e.g., `</style><script>...`).
+**Learning:** Using `dangerouslySetInnerHTML` for dynamic CSS generation is powerful but risky. Even seemingly safe values like chart keys or IDs can be manipulated if they come from external sources or are not strictly controlled.
+**Prevention:** Always sanitize any dynamic content being injected into `<style>` tags. Stripping characters like `{`, `}`, `<`, `>`, `;`, `\"`, `'`, and `\` provides a solid defense-in-depth against both CSS breakout and HTML injection.
