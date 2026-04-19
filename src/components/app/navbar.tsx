@@ -13,6 +13,7 @@ function Navbar() {
           <Link
             className="text-[22px] size-8 rounded-base flex bg-main text-main-foreground border-2 border-black items-center justify-center font-heading"
             href={"/"}
+            aria-label="BrutalizmUI Home"
           >
             B
           </Link>
@@ -44,6 +45,7 @@ function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               href={REPO_URL}
+              aria-label="GitHub repository"
               className="flex gap-2 items-center justify-center rounded-base border-2 border-border shadow-nav dark:shadow-navDark dark:border-darkBorder px-1.5 h-9 transition-all hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none dark:hover:shadow-none"
             >
               <p className="font-semibold sm:inline hidden">GitHub repo</p>
@@ -63,6 +65,7 @@ function Navbar() {
               target="_blank"
               rel="noopener noreferrer"
               href="https://twitter.com/samuelbreznjak"
+              aria-label="Twitter profile"
               className="flex items-center justify-center rounded-base border-2 border-border shadow-nav dark:shadow-navDark dark:border-darkBorder size-9 transition-all hover:translate-x-[4px] hover:translate-y-[4px] hover:shadow-none dark:hover:shadow-none"
             >
               <svg
