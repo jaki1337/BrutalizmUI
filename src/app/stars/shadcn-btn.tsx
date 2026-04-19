@@ -11,13 +11,17 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+import { useCommand } from "./command-context"
+
+export default function ShadcnBtn({ starId }: { starId: number }) {
+  const { command } = useCommand()
+  const fullCommand = `${command}s${starId}.json`
   const [copied, setCopied] = useState(false)
 
   const handleCopy = () => {
     if (copied) return
 
-    navigator.clipboard.writeText(command)
+    navigator.clipboard.writeText(fullCommand)
     setCopied(true)
     setTimeout(() => setCopied(false), 2000)
   }
