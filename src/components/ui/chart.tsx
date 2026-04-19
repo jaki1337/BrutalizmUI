@@ -80,19 +80,29 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
     return null
   }
 
+  const sanitizeCSS = (str: string) => {
+    // Remove characters that could be used for CSS/style injection
+    return str.replace(/[{}<>;"'\\]/g, "")
+  }
+
+  const sanitizedId = sanitizeCSS(id)
+
   return (
     <style
       dangerouslySetInnerHTML={{
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart=${sanitizedId}] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    // Sanitize both the key and the color value
+    const sanitizedKey = sanitizeCSS(key).replace(/\s+/g, "-")
+    const sanitizedColor = color ? sanitizeCSS(color) : null
+    return sanitizedColor ? `  --color-${sanitizedKey}: ${sanitizedColor};` : null
   })
   .join("\n")}
 }
