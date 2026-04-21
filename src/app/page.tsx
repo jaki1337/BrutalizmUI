@@ -33,7 +33,7 @@ export default function Home() {
 
   return (
     <div className="text-foreground font-base prose-headings:font-heading prose-h1:2xl:text-6xl prose-h1:xl:text-5xl prose-h1:md:text-5xl prose-h1:sm:text-[33px] prose-h1:text-2xl prose-h2:2xl:text-4xl prose-h2:lg:text-4xl prose-h2:md:text-3xl prose-h2:text-2xl prose-h3:2xl:text-4xl prose-h3:xl:text-3xl prose-h3:lg:text-3xl prose-h3:md:text-2xl prose-h3:sm:text-xl">
-      <main className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-background px-5 md:py-[200px] py-[100px] bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)] bg-[size:70px_70px]">
+      <div className="relative flex min-h-[100dvh] flex-col items-center justify-center bg-background px-5 md:py-[200px] py-[100px] bg-[linear-gradient(to_right,#80808033_1px,transparent_1px),linear-gradient(to_bottom,#80808033_1px,transparent_1px)] bg-[size:70px_70px]">
         <div className="mx-auto w-container max-w-full">
           <div className="flex flex-col items-center text-center">
             <h1 className="leading-normal">
@@ -67,7 +67,7 @@ export default function Home() {
             </Link>
           </div>
         </div>
-      </main>
+      </div>
       <div>
         <Marquee
           className="border-t-4 border-border md:[&_.animate-marquee-left]:gap-[50px]! [&_.animate-marquee-left]:gap-[35px]! bg-secondary-background md:py-4 py-3"
@@ -199,7 +199,7 @@ export default function Home() {
                         <img
                           className="size-10 sm:size-12 rounded-base border-2 border-border"
                           src={`${pfp.src}`}
-                          alt="pfp"
+                          alt={fullName}
                         />
 
                         <div>
