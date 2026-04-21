@@ -1,0 +1,19 @@
+
+> brutalizmui@ dev /app
+> next dev
+
+[32m[VELITE][0m building...
+[32m[VELITE][0m build finished in 15312.04ms
+[32m[VELITE][0m watching for changes in 'src/markdown'
+ ⚠ Port 3000 is in use, trying 3001 instead.
+ ⚠ Port 3001 is in use, trying 3002 instead.
+ ⚠ Port 3002 is in use, trying 3003 instead.
+ ⚠ Port 3003 is in use, trying 3004 instead.
+ ⚠ Port 3004 is in use, trying 3005 instead.
+ ⚠ Port 3005 is in use, trying 3006 instead.
+   ▲ Next.js 15.2.0
+   - Local:        http://localhost:3006
+   - Network:      http://192.168.0.2:3006
+
+ ✓ Starting...
+ ✓ Ready in 3.5s
