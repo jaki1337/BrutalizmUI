@@ -65,8 +65,16 @@ export default function RootLayout({
             defaultTheme="light"
             disableTransitionOnChange
           >
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-5 focus:top-5 focus:z-50 focus:rounded-base focus:border-2 focus:border-border focus:bg-main focus:px-4 focus:py-2 focus:text-main-foreground focus:shadow-shadow focus:outline-none"
+            >
+              Skip to content
+            </a>
             <Navbar />
-            {children}
+            <main id="main-content" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
             <SetStylingPref />
             <ScrollToTop />
             <Toaster />

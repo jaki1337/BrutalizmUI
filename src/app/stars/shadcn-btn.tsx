@@ -26,7 +26,7 @@ export default function ShadcnBtn({ command }: { command: string }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <Button onClick={handleCopy} variant="noShadow">
-          Copy
+          {copied ? "Copied" : "Copy"}
           {copied ? <Check className="size-[18px]" /> : <ShadcnIcon />}
         </Button>
       </TooltipTrigger>
