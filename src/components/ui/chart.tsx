@@ -35,6 +35,10 @@ function useChart() {
   return context
 }
 
+function sanitizeCSS(value: string) {
+  return value.replace(/[{}<>;"'\\]/g, "")
+}
+
 function ChartContainer({
   id,
   className,
@@ -86,13 +90,15 @@ const ChartStyle = ({ id, config }: { id: string; config: ChartConfig }) => {
         __html: Object.entries(THEMES)
           .map(
             ([theme, prefix]) => `
-${prefix} [data-chart=${id}] {
+${prefix} [data-chart="${sanitizeCSS(id)}"] {
 ${colorConfig
   .map(([key, itemConfig]) => {
     const color =
       itemConfig.theme?.[theme as keyof typeof itemConfig.theme] ||
       itemConfig.color
-    return color ? `  --color-${key}: ${color};` : null
+    return color
+      ? `  --color-${sanitizeCSS(key)}: ${sanitizeCSS(color)};`
+      : null
   })
   .join("\n")}
 }
