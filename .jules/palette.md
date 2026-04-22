@@ -1,0 +1,3 @@
+## 2025-03-12 - [Enhancing Accessibility and Image Optimization]
+**Learning:** Generic `alt` text like "pfp" and missing ARIA labels on icon-only navigation elements reduce accessibility for screen reader users. Additionally, using standard `<img>` tags for profile pictures misses out on Next.js's built-in image optimization and performance benefits.
+**Action:** Always provide descriptive `alt` text for images (e.g., using the person's full name) and ensure all icon-only interactive elements have an `aria-label`. Use the Next.js `<Image />` component for automatic optimization and layout stability when working with static or known image sources.
