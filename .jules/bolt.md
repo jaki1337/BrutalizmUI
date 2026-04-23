@@ -1,0 +1,3 @@
+## 2025-04-23 - Context Splitting for Grid Performance
+**Learning:** In a grid with many complex components (like 40 SVG stars), a parent-level state update causes a full re-render of all items. Using React Context to provide state and memoizing the grid items prevents these unnecessary re-renders. Splitting the context into value and updater providers ensures that components only needing to trigger updates (like the package selector) don't re-render when the value changes.
+**Action:** Always consider context splitting and memoization for large lists/grids where items only consume a small portion of frequently changing global/parent state.
