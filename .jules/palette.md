@@ -1,0 +1,3 @@
+## 2025-05-14 - Improved Navigation and Content Accessibility
+**Learning:** Descriptive ARIA labels on icon-only or text-minimal links (like a logo "B") and buttons significantly improve the navigation experience for screen reader users by providing clear context that visual users infer from icons. Replacing generic alt text like "pfp" with dynamic data like "fullName" ensures that decorative or informative images have meaningful descriptions.
+**Action:** Always verify that interactive elements with icons have `aria-label` or `sr-only` text, and use specific descriptive data for `alt` attributes instead of generic placeholders.
