@@ -4,6 +4,8 @@ import { Check } from "lucide-react"
 
 import { useState } from "react"
 
+import { useCommand } from "./command-context"
+
 import { Button } from "@/components/ui/button"
 import {
   Tooltip,
@@ -11,8 +13,10 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 
-export default function ShadcnBtn({ command }: { command: string }) {
+export default function ShadcnBtn({ id }: { id: number }) {
   const [copied, setCopied] = useState(false)
+  const baseCommand = useCommand()
+  const command = `${baseCommand}s${id}.json`
 
   const handleCopy = () => {
     if (copied) return
