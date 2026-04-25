@@ -7,6 +7,7 @@ import Navbar from "@/components/app/navbar"
 import ScrollToTop from "@/components/app/scroll-to-top"
 import SetStylingPref from "@/components/app/set-styling-pref"
 import { ThemeProvider } from "@/components/app/theme-provider"
+import { TooltipProvider } from "@/components/ui/tooltip"
 import { Toaster } from "@/components/ui/sonner"
 
 const dmSans = DM_Sans({
@@ -65,11 +66,13 @@ export default function RootLayout({
             defaultTheme="light"
             disableTransitionOnChange
           >
-            <Navbar />
-            {children}
-            <SetStylingPref />
-            <ScrollToTop />
-            <Toaster />
+            <TooltipProvider>
+              <Navbar />
+              {children}
+              <SetStylingPref />
+              <ScrollToTop />
+              <Toaster />
+            </TooltipProvider>
           </ThemeProvider>
       </body>
     </html>
