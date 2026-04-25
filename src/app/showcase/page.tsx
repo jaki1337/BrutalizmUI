@@ -29,7 +29,7 @@ export default function Page() {
             className="underline"
             target="_blank"
             href="https://x.com/samuelbreznjak"
-          >
+           rel="noopener noreferrer">
             dm me
           </a>{" "}
           or{" "}
