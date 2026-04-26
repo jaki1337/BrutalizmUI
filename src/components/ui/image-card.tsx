@@ -1,3 +1,5 @@
+import Image from "next/image"
+
 import { cn } from "@/lib/utils"
 
 type Props = {
@@ -14,8 +16,17 @@ export default function ImageCard({ imageUrl, caption, className }: Props) {
         className,
       )}
     >
-      <img className="w-full aspect-4/3" src={imageUrl} alt="image" />
-      <figcaption className="border-t-2 text-main-foreground border-border p-4">
+      <div className="relative aspect-4/3 w-full">
+        {/* ⚡ Bolt: Using Next.js Image with 'fill' for responsive layout and 'unoptimized' for external URLs while still benefiting from lazy loading */}
+        <Image
+          className="object-cover"
+          src={imageUrl}
+          alt={caption}
+          fill
+          unoptimized
+        />
+      </div>
+      <figcaption className="border-t-2 border-border p-4 text-main-foreground">
         {caption}
       </figcaption>
     </figure>
