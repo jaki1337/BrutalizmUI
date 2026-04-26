@@ -4,6 +4,7 @@ import { ArrowUpRight } from "lucide-react"
 import "@/styling/marquee.css"
 
 import Link from "next/link"
+import Image from "next/image"
 
 import reviews from "@/data/reviews"
 
@@ -190,27 +191,28 @@ export default function Home() {
                 [reviews[5], reviews[6]],
               ].map((card, index) => (
                 <div className="group flex flex-col justify-center" key={index}>
-                  {card.map(({ jobTitle, pfp, fullName, review }, index) => (
+                  {card.map((reviewItem, index) => (
                     <div
                       className="min-h-20 sm:w-[500px] w-full mx-auto mb-4 lg:min-h-48 lg:mb-8 lg:w-full rounded-base border-2 border-border bg-background p-5 shadow-shadow"
                       key={index}
                     >
                       <div className="flex items-center sm:gap-5 gap-3">
-                        <img
+                        {/* ⚡ Bolt: Using Next.js Image for automatic format optimization (WebP/AVIF) and responsive sizing via StaticImageData */}
+                        <Image
                           className="size-10 sm:size-12 rounded-base border-2 border-border"
-                          src={`${pfp.src}`}
-                          alt="pfp"
+                          src={reviewItem.pfp}
+                          alt={reviewItem.fullName}
                         />
 
                         <div>
                           <h4 className="sm:text-lg text-base font-heading">
-                            {fullName}
+                            {reviewItem.fullName}
                           </h4>
-                          <p className="text-xs sm:text-sm ">{jobTitle}</p>
+                          <p className="text-xs sm:text-sm ">{reviewItem.jobTitle}</p>
                         </div>
                       </div>
                       <div className="sm:mt-5 mt-3 sm:text-base text-sm break-words">
-                        {review}
+                        {reviewItem.review}
                       </div>
                     </div>
                   ))}

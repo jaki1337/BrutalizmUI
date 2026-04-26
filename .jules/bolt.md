@@ -1,0 +1,3 @@
+## 2025-05-15 - Optimizing Images with Next.js Image Component
+**Learning:** Replacing standard `<img>` tags with the Next.js `<Image />` component provides significant performance benefits. For local static assets, using static imports allows Next.js to automatically generate optimized formats (WebP/AVIF) and responsive `srcset` based on the image's original dimensions. For remote or dynamic URLs, the `fill` and `unoptimized` props still provide layout stability and native lazy loading.
+**Action:** Always prefer the Next.js `<Image />` component over standard `<img>` tags, especially for critical-path images like those on the landing page. Use static imports whenever possible to leverage the full range of automatic optimizations.
