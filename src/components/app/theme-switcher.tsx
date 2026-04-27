@@ -7,7 +7,10 @@ import * as React from "react"
 
 import { Button } from "@/components/ui/button"
 
-export function ThemeSwitcher() {
+export const ThemeSwitcher = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentProps<typeof Button>
+>(({ ...props }, ref) => {
   const { setTheme, theme } = useTheme()
 
   const handleThemeChange = () => {
@@ -33,15 +36,16 @@ export function ThemeSwitcher() {
   }
 
   return (
-    <>
-      <Button
-        className="size-9 p-0 [&_svg]:size-5 shadow-nav hover:translate-x-[4px]! hover:translate-y-[4px]! hover:shadow-none bg-secondary-background"
-        onClick={handleThemeChange}
-      >
-        <Sun className="hidden dark:inline stroke-foreground" />
-        <Moon className="inline dark:hidden stroke-foreground" />
-        <span className="sr-only">Toggle theme</span>
-      </Button>
-    </>
+    <Button
+      className="size-9 p-0 [&_svg]:size-5 shadow-nav hover:translate-x-[4px]! hover:translate-y-[4px]! hover:shadow-none bg-secondary-background"
+      onClick={handleThemeChange}
+      ref={ref}
+      {...props}
+    >
+      <Sun className="hidden dark:inline stroke-foreground" />
+      <Moon className="inline dark:hidden stroke-foreground" />
+      <span className="sr-only">Toggle theme</span>
+    </Button>
   )
-}
+})
+ThemeSwitcher.displayName = "ThemeSwitcher"

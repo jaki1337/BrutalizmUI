@@ -39,32 +39,42 @@ export interface ButtonProps
   asChild?: boolean
 }
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  isLoading = false,
-  children,
-  ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean
-    isLoading?: boolean
-  }) {
-  const Comp = asChild ? Slot : "button"
+const Button = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentProps<"button"> &
+    VariantProps<typeof buttonVariants> & {
+      asChild?: boolean
+      isLoading?: boolean
+    }
+>(
+  (
+    {
+      className,
+      variant,
+      size,
+      asChild = false,
+      isLoading = false,
+      children,
+      ...props
+    },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot : "button"
 
-  return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      disabled={isLoading || props.disabled}
-      {...props}
-    >
-      {isLoading && !asChild && <Loader2 className="animate-spin" />}
-      {children}
-    </Comp>
-  )
-}
+    return (
+      <Comp
+        data-slot="button"
+        className={cn(buttonVariants({ variant, size, className }))}
+        disabled={isLoading || props.disabled}
+        ref={ref}
+        {...props}
+      >
+        {isLoading && !asChild && <Loader2 className="animate-spin" />}
+        {children}
+      </Comp>
+    )
+  },
+)
+Button.displayName = "Button"
 
 export { Button, buttonVariants }
