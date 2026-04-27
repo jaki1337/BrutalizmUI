@@ -1,0 +1,4 @@
+## 2025-05-14 - CSS Injection Sanitization in Chart Components
+**Vulnerability:** Potential CSS injection in the `ChartStyle` component. The component used `dangerouslySetInnerHTML` to inject a dynamic `<style>` block containing unsanitized values for `id`, configuration keys, and color values. An attacker could potentially provide malicious values that break out of the CSS rules and inject arbitrary styles.
+**Learning:** Components that dynamically generate CSS blocks are a common vector for injection vulnerabilities. Standard React escaping doesn't apply within `<style>` tags when using `dangerouslySetInnerHTML`.
+**Prevention:** Always sanitize dynamic inputs before injecting them into CSS blocks. Use a whitelist-based sanitization approach to only allow safe characters (alphanumeric, dashes, etc.) in CSS identifiers and values.
